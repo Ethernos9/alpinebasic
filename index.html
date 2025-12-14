@@ -1,0 +1,184 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my-alpine-app</title>
+  </head>
+
+  <body>
+  
+    <div x-data="demo()" class="p-4">
+      <h2>Price: <span x-text="price"></span></h2>
+
+      <button
+        @click="increment"
+        style="padding: 6px 12px; background: black; color: white;"
+      >
+        Increase Price
+      </button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>  
+
+
+
+-->
+
+
+
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Excel to JSON Converter</title>
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+
+  <script defer src="main.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-bottom: 16px;
+    }
+
+    input {
+      margin-bottom: 12px;
+    }
+
+    .error {
+      color: #c0392b;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+
+<body>
+<div x-data="excelApp">
+  <input type="file" @change="handleFileUpload($event)" />
+
+  <p x-show="errorMessage" x-text="errorMessage" style="color:red"></p>
+
+  <table x-show="tableHeaders.length">
+    <thead>
+      <tr>
+        <template x-for="header in tableHeaders" :key="header">
+          <th x-text="header"></th>
+        </template>
+      </tr>
+    </thead>
+    <tbody>
+      <template x-for="(row, index) in tableData" :key="index">
+        <tr>
+          <template x-for="header in tableHeaders" :key="header">
+            <td x-text="row[header]"></td>
+          </template>
+        </tr>
+      </template>
+    </tbody>
+  </table>
+</div>
+
+
+
+</body>
+
+
+
+</html> -->
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Excel to JSON Converter</title>
+  </head>
+
+  <body>
+    <div x-data="excelApp" style="padding: 40px; font-family: Arial">
+
+      <h2>Excel to JSON Converter</h2>
+
+      <input type="file" @change="handleFileUpload($event)" />
+
+      <p x-show="errorMessage" x-text="errorMessage" style="color: red"></p>
+
+      <table
+        x-show="tableHeaders.length"
+        cellpadding="8"
+        cellspacing="0"
+        style="margin-top: 20px"
+      >
+        <thead>
+          <tr>
+            <template x-for="header in tableHeaders" :key="header">
+              <th x-text="header"></th>
+            </template>
+          </tr>
+        </thead>
+
+        <tbody>
+          <template x-for="(row, index) in tableData" :key="index">
+            <tr>
+              <template x-for="header in tableHeaders" :key="header">
+                <td x-text="row[header]"></td>
+              </template>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
